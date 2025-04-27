@@ -1,0 +1,70 @@
+/* ListFood.css */
+
+/* Center the main card */
+.row {
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* Card styling */
+  .card {
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background: white;
+    margin-top: 20px;
+  }
+  
+  /* Table styling */
+  .table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: #212529;
+    background-color: #fff;
+    border-collapse: collapse;
+  }
+  
+  /* Table head */
+  .table thead {
+    background-color: #f8f9fa;
+    font-weight: bold;
+  }
+  
+  .table th,
+  .table td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: middle;
+  }
+  
+  /* Image style */
+  .table img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  /* Hover effect for rows */
+  .table tbody tr:hover {
+    background-color: #f1f1f1;
+  }
+  
+  /* Delete icon styling */
+  .text-danger i {
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: transform 0.2s;
+  }
+  
+  .text-danger i:hover {
+    transform: scale(1.2);
+  }
+  
+  /* Responsive card */
+  @media (max-width: 768px) {
+    .card {
+      width: 100%;
+      margin: 10px;
+    }
+  }
+  

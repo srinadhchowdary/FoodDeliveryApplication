@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { assets } from '../../assets/assets'; 
 import axios from 'axios';
+import { toast } from 'react-toastify';
+import { addFood } from '../../services/foodService';
+
 
 const AddFood = () => {
 
@@ -30,29 +33,18 @@ const AddFood = () => {
     event.preventDefault();
 
     if(!image){
-      alert('Please selectan an image.');
+      toast.error('Please selectan an image.');
       return;
     }
-    const formData = new FormData();
-    formData.append('food',JSON.stringify(data));
-    formData.append('file',image);
-
     try {
-      const response = await axios.post('http://localhost:8080/api/foods',formData,{headers:{"Content-Type":"multipart/form-data"}});
-      if(response.status === 201){
-        alert('Food Added Successfully.');
-        setData({name:'', description:'',category:'Biryani',price:''});
-        setImage(null);
-      }
+      await addFood(data,image);
+      toast.success('Food added successfully.');
+      setData({name:'',description:'',category:'Biryani',price:''});
+      setImage(null);
     } catch (error) {
-      console.log('Error',error);
-      alert('Error adding food');
-      
+      toast.error('Error adding food.');
     }
   }
-
-
-
   return (
     <div className="mx-2 mt-2">
       <div className="row">
@@ -70,12 +62,12 @@ const AddFood = () => {
 
               <div className="mb-3">
                 <label htmlFor="name" className="form-label">Name</label>
-                <input type="text" className="form-control" id="name" required name='name' onChange={onChangeHandler} value={data.name} />
+                <input type="text" placeholder='Chicken Biryani 'className="form-control" id="name" required name='name' onChange={onChangeHandler} value={data.name} />
               </div>
 
               <div className="mb-3">
                 <label htmlFor="description" className="form-label">Description</label>
-                <textarea className="form-control" id="description" rows="5" required name='description' onChange={onChangeHandler} value={data.description}></textarea>
+                <textarea className="form-control" placeholder='Write description' id="description" rows="5" required name='description' onChange={onChangeHandler} value={data.description}></textarea>
               </div>
 
               <div className="mb-3 position-relative">
@@ -97,7 +89,7 @@ const AddFood = () => {
 
               <div className="mb-3">
                 <label htmlFor="price" className="form-label">Price</label>
-                <input type="number" name="price" id="price" className='form-control' onChange={onChangeHandler} value={data.price}/>
+                <input type="number" required name="price" placeholder='&#8377;200' id="price" className='form-control' onChange={onChangeHandler} value={data.price}/>
               </div>
 
               <button type="submit" className="btn btn-primary">Save</button>
