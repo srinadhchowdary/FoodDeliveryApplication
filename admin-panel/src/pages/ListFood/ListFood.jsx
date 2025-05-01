@@ -63,6 +63,7 @@ const ListFood = () => {
                     <td>&#8377;{item.price}.00</td>
                     <td className='text-danger'>
                       <i className='bi bi-x-circle-fill' onClick={() => removeFood(item.id)}></i>
+                      
                     </td>
                   </tr>
                 )
