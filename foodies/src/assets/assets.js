@@ -28,7 +28,7 @@ export const categories = [
         icon:pizza
     },
     {
-        category: 'Cakes',
+        category: 'Cake',
         icon:cakes
     },
     {
@@ -36,11 +36,11 @@ export const categories = [
         icon:rolls
     },
     {
-        category: 'Salads',
+        category: 'Salad',
         icon:salads
     },
     {
-        category: 'Ice Cream',
+        category: 'Ice cream',
         icon:iceCream
     }
 ]
