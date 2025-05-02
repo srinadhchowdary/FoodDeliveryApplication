@@ -2,11 +2,11 @@ import React, { useContext } from 'react';
 import { StoreContext } from '../../context/StoreContent';
 import FoodItem from '../Fooditem/foodItem';
 
-const FoodDisplay = ({category}) => {
+const FoodDisplay = ({category,searchText}) => {
 
   const { foodList } = useContext(StoreContext);
   const filteredFoods = foodList.filter(food => (
-    category === 'All' || food.category === category
+    ( category === 'All' || food.category === category ) && food.name.toLowerCase().includes(searchText.toLowerCase())
   ));
   return (
     <div className="container">

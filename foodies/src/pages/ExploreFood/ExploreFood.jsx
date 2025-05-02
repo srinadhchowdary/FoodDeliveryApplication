@@ -1,7 +1,12 @@
-import React from 'react'
+import React, { useState } from 'react'
 import FoodDisplay from '../../components/FoodDisplay/FoodDisplay'
 
 const ExploreFood = () => {
+
+
+  const [category,setCategory]= useState('All');
+  const [searchText , setSearchText] = useState('');
+
   return (
 
     <>
@@ -9,19 +14,26 @@ const ExploreFood = () => {
       <div className="container">
         <div className="row justify-content-center">
           <div className="col-md-6">
-            <form>
+
+            {/* this preventDefault is stop reload the page*/}
+ 
+            <form onSubmit={(e) => e.preventDefault()}>
               <div className="input-group md-3">
-                <select className="form-select mt-2" style={{'maxWidth':'150px'}}>
+                <select className="form-select mt-2" style={{'maxWidth':'150px'}} onChange={(e) => setCategory(e.target.value)}>
+                  <option value="All">All</option>
                   <option value="Biryani">Biryani</option>
                   <option value="Burger">Burger</option>
-                  <option value="Cakes">Cakes</option>
+                  <option value="Cake">Cakes</option>
                   <option value="Pizza">Pizza</option>
                   <option value="Rolls">Rolls</option>
-                  <option value="Ice Creams">Ice Creams</option>
+                  <option value="Ice cream">Ice Cream</option>
                   <option value="Salad">Salad</option>
                 </select>
-                <input type="text" className='form-control mt-2' placeholder='Search your favorite dish...'></input>
-                <button className='btn btn-primary mt-2' type='submit'>
+
+                <input type="text" className='form-control mt-2' placeholder='Search your favorite dish...'
+                  onChange={(e) => setSearchText(e.target.value)} value={searchText}></input>
+                  
+                <button className='btn btn-primary mt-2' type='submit' >
                   <i className='bi bi-search'></i>
                 </button>
               </div>
@@ -31,7 +43,7 @@ const ExploreFood = () => {
       </div>
       <div className="my-5"></div>
 
-      <FoodDisplay/>
+      <FoodDisplay category={category} searchText={searchText}/>
     </>
 
 
