@@ -2,13 +2,10 @@ import React, { useState } from 'react'
 import FoodDisplay from '../../components/FoodDisplay/FoodDisplay'
 
 const ExploreFood = () => {
-
-
   const [category,setCategory]= useState('All');
   const [searchText , setSearchText] = useState('');
 
   return (
-
     <>
 
       <div className="container">
@@ -32,7 +29,7 @@ const ExploreFood = () => {
 
                 <input type="text" className='form-control mt-2' placeholder='Search your favorite dish...'
                   onChange={(e) => setSearchText(e.target.value)} value={searchText}></input>
-                  
+
                 <button className='btn btn-primary mt-2' type='submit' >
                   <i className='bi bi-search'></i>
                 </button>

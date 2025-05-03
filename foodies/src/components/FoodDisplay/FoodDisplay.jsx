@@ -30,9 +30,6 @@ const FoodDisplay = ({category,searchText}) => {
   );
 };
 
-
- 
-
 export default FoodDisplay;
  /*
   return (
