@@ -1,84 +1,80 @@
 import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
-import './Cart.css'
+import './Cart.css';
 import { StoreContext } from '../../context/StoreContent';
 
 const Cart = () => {
+  const { foodList, increaseQty, decreaseQty, quantities , removeFromCart } = useContext(StoreContext);
 
-    const {foodList, increaseQty,decreaseQty,quantities} = useContext(StoreContext);
+  // Filter items that are in the cart
+  const cartItems = foodList.filter(food => quantities[food.id] > 0);
 
-    //cart Items
-    const cartItems = foodList.filter(food => quantities[food.id] > 0);
-
-    //calculations
-    const subtotal = cartItems.reduce((acc,food) => acc* food.price * quantities[food.id],0);
-    const shipping = subtotal === 0 ? 0.0 : 10;
-    const tax = subtotal * 0.1; //10% tax
-    const total = shipping+subtotal+tax;
+  // Correct subtotal calculation
+  const subtotal = cartItems.reduce((acc, food) => acc + food.price * quantities[food.id], 0);
+  const shipping = subtotal === 0 ? 0.0 : 10;
+  const tax = subtotal * 0.1; // 10% tax
+  const total = subtotal + shipping + tax;
 
   return (
     <div className="container py-5">
       <h1 className="mb-5">Your Shopping Cart</h1>
       <div className="row">
         <div className="col-lg-8">
-          {/* Cart Items */}
-          <div className="card mb-4">
-            <div className="card-body">
+          {cartItems.length === 0 ? (
+            <p>Your Cart is Empty</p>
+          ) : (
+            <div className="card mb-4">
+              <div className="card-body">
+                {cartItems.map(food => (
+                  <div key={food.id} className="row cart-item mb-3">
+                    <div className="col-md-3">
+                      <img src={food.imageUrl} alt={food.name} className="img-fluid rounded" width={100}/>
+                    </div>
+                    <div className="col-md-5">
+                      <h5 className="card-title">{food.name}</h5>
+                      <p className="text-muted">Category: {food.category}</p>
+                    </div>
+                    <div className="col-md-2">
+                      <div className="input-group">
+                        <button
+                          className="btn btn-outline-secondary btn-sm"
+                          type="button"
+                          onClick={() => decreaseQty(food.id)}
+                        >
+                          -
+                        </button>
+                        <input
+                          style={{ maxWidth: "100px" }}
+                          type="text"
+                          className="form-control form-control-sm text-center quantity-input"
+                          value={quantities[food.id]}
+                          readOnly
+                        />
+                        <button
+                          className="btn btn-outline-secondary btn-sm"
+                          type="button"
+                          onClick={() => increaseQty(food.id)}
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                    <div className="col-md-2 text-end">
+                      <p className="fw-bold">&#8377; {food.price * quantities[food.id]}</p>
+                      <button className="btn btn-sm btn-outline-danger" onClick={() => removeFromCart(food.id)}>
+                        <i className="bi bi-trash"></i>
+                      </button>
+                    </div>
+                    <hr style={{ padding: '3px' }} />
 
-              {/* Product 1 */}
-              <div className="row cart-item mb-3">
-                <div className="col-md-3">
-                  <img src="https://via.placeholder.com/100" alt="Product 1" className="img-fluid rounded" />
-                </div>
-                <div className="col-md-5">
-                  <h5 className="card-title">Product 1</h5>
-                  <p className="text-muted">Category: Electronics</p>
-                </div>
-                <div className="col-md-2">
-                  <div className="input-group">
-                    <button className="btn btn-outline-secondary btn-sm" type="button">-</button>
-                    <input style={{ maxWidth: "100px" }} type="text" className="form-control form-control-sm text-center quantity-input" />
-                    <button className="btn btn-outline-secondary btn-sm" type="button">+</button>
                   </div>
-                </div>
-                <div className="col-md-2 text-end">
-                  <p className="fw-bold">$99.99</p>
-                  <button className="btn btn-sm btn-outline-danger">
-                    <i className="bi bi-trash"></i>
-                  </button>
-                </div>
+                ))}
+                
+
               </div>
-
-              <hr />
-
-              {/* Product 2 */}
-              <div className="row cart-item">
-                <div className="col-md-3">
-                  <img src="https://via.placeholder.com/100" alt="Product 2" className="img-fluid rounded" />
-                </div>
-                <div className="col-md-5">
-                  <h5 className="card-title">Product 2</h5>
-                  <p className="text-muted">Category: Clothing</p>
-                </div>
-                <div className="col-md-2">
-                  <div className="input-group">
-                    <button className="btn btn-outline-secondary btn-sm" type="button">-</button>
-                    <input style={{ maxWidth: "100px" }} type="text" className="form-control form-control-sm text-center quantity-input" />
-                    <button className="btn btn-outline-secondary btn-sm" type="button">+</button>
-                  </div>
-                </div>
-                <div className="col-md-2 text-end">
-                  <p className="fw-bold">$49.99</p>
-                  <button className="btn btn-sm btn-outline-danger">
-                    <i className="bi bi-trash"></i>
-                  </button>
-                </div>
-              </div>
-
             </div>
-          </div>
+          )}
 
-          {/* Continue Shopping */}
           <div className="text-start mb-4">
             <Link to="/" className="btn btn-outline-primary">
               <i className="bi bi-arrow-left me-2"></i>Continue Shopping
@@ -93,22 +89,22 @@ const Cart = () => {
               <h5 className="card-title mb-4">Order Summary</h5>
               <div className="d-flex justify-content-between mb-3">
                 <span>Subtotal</span>
-                <span>$149.98</span>
+                <span>&#8377; {subtotal.toFixed(2)}</span>
               </div>
               <div className="d-flex justify-content-between mb-3">
                 <span>Shipping</span>
-                <span>$10.00</span>
+                <span>&#8377; {shipping.toFixed(2)}</span>
               </div>
               <div className="d-flex justify-content-between mb-3">
-                <span>Tax</span>
-                <span>$20.00</span>
+                <span>Tax (10%)</span>
+                <span>&#8377; {tax.toFixed(2)}</span>
               </div>
               <hr />
               <div className="d-flex justify-content-between mb-4">
                 <strong>Total</strong>
-                <strong>$179.98</strong>
+                <strong>&#8377; {total.toFixed(2)}</strong>
               </div>
-              <button className="btn btn-primary w-100">Proceed to Checkout</button>
+              <button className="btn btn-primary w-100" disabled={cartItems.length===0}>Proceed to Checkout</button>
             </div>
           </div>
 
@@ -118,12 +114,13 @@ const Cart = () => {
               <h5 className="card-title mb-3">Apply Promo Code</h5>
               <div className="input-group mb-3">
                 <input type="text" className="form-control" placeholder="Enter promo code" />
-                <button className="btn btn-outline-secondary" type="button">Apply</button>
+                <button className="btn btn-outline-secondary" type="button">
+                  Apply
+                </button>
               </div>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );
