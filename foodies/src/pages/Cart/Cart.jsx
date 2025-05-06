@@ -1,15 +1,16 @@
 import React, { useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './Cart.css';
 import { StoreContext } from '../../context/StoreContent';
 
 const Cart = () => {
+  const navigate = useNavigate();
   const { foodList, increaseQty, decreaseQty, quantities , removeFromCart } = useContext(StoreContext);
 
-  // Filter items that are in the cart
+  // Cart Items
   const cartItems = foodList.filter(food => quantities[food.id] > 0);
 
-  // Correct subtotal calculation
+  // Calculating
   const subtotal = cartItems.reduce((acc, food) => acc + food.price * quantities[food.id], 0);
   const shipping = subtotal === 0 ? 0.0 : 10;
   const tax = subtotal * 0.1; // 10% tax
@@ -100,11 +101,13 @@ const Cart = () => {
                 <span>&#8377; {tax.toFixed(2)}</span>
               </div>
               <hr />
+
               <div className="d-flex justify-content-between mb-4">
                 <strong>Total</strong>
                 <strong>&#8377; {total.toFixed(2)}</strong>
               </div>
-              <button className="btn btn-primary w-100" disabled={cartItems.length===0}>Proceed to Checkout</button>
+              <button className="btn btn-primary w-100" disabled={cartItems.length===0} onClick={() => navigate('/order')}>
+                Proceed to Checkout</button>
             </div>
           </div>
 
