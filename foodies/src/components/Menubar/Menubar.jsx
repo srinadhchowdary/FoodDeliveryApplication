@@ -1,7 +1,7 @@
 import React, { useContext, useState } from 'react'
 import './Menubar.css';
 import {assets} from '../../assets/assets';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { StoreContext } from '../../context/StoreContent';
 
 
@@ -9,6 +9,7 @@ const Menubar = () => {
   const [active , setActive] = useState("home");
   const {quantities} = useContext(StoreContext);
   const uniqueItemsInCart = Object.values(quantities).filter(qty => qty > 0).length;
+  const navigate = useNavigate();
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary">
   <div className="container">
@@ -43,9 +44,26 @@ const Menubar = () => {
           </div>
         </Link>
 
-        <button className='btn btn-outline-primary'>Login</button>
-        <button className='btn btn-outline-success'>Register</button>
+      <button className='btn btn-outline-primary' onClick={() => navigate('/login')}>Login</button>
+      <button className='btn btn-outline-success' onClick={() => navigate('/register')}>Register</button>
+      
 
+
+        
+
+
+
+      {/*
+
+      <Link to={`/login`}>
+        <button className='btn btn-outline-primary'>Login</button>
+        </Link>
+        
+        <Link to={`/register`}>
+        <button className='btn btn-outline-primary'>Register</button>
+        </Link>
+      */}
+        
 
     </div>
 
