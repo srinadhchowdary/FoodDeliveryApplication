@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import './PlaceOrder.css';
 import { assets } from '../../assets/assets';
 import { StoreContext } from '../../context/StoreContent';
+import { calculateCartTotals } from '../../util/cartUtils';
 
 const PlaceOrder = () => {
     //loop throught the foood list display
@@ -9,11 +10,8 @@ const PlaceOrder = () => {
      // Cart Items
   const cartItems = foodList.filter(food => quantities[food.id] > 0);
 
-  // Calculating
-  const subtotal = cartItems.reduce((acc, food) => acc + food.price * quantities[food.id], 0);
-  const shipping = subtotal === 0 ? 0.0 : 10;
-  const tax = subtotal * 0.1; // 10% tax
-  const total = subtotal + shipping + tax;
+  //calculating
+  const {subtotal,shipping,tax,total} = calculateCartTotals(cartItems,quantities);
 
   return (
     <div className="container mt-4">    
@@ -134,7 +132,8 @@ const PlaceOrder = () => {
                 <hr className="my-4" />                               
 
                 {/* Continue to Checkout Button */}
-                <button className="w-100 btn btn-primary btn-lg" type="submit">
+                <button className="w-100 btn btn-primary btn-lg" type="submit" 
+                disabled={cartItems.length === 0}>
                   Continue to checkout
                 </button>
               </form>

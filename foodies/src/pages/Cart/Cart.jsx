@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Cart.css';
 import { StoreContext } from '../../context/StoreContent';
+import { calculateCartTotals } from '../../util/cartUtils';
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -10,11 +11,11 @@ const Cart = () => {
   // Cart Items
   const cartItems = foodList.filter(food => quantities[food.id] > 0);
 
-  // Calculating
-  const subtotal = cartItems.reduce((acc, food) => acc + food.price * quantities[food.id], 0);
-  const shipping = subtotal === 0 ? 0.0 : 10;
-  const tax = subtotal * 0.1; // 10% tax
-  const total = subtotal + shipping + tax;
+  const {subtotal,shipping,tax,total} = calculateCartTotals(
+    cartItems,
+    quantities
+  );
+  
 
   return (
     <div className="container py-5">
