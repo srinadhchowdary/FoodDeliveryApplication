@@ -6,6 +6,7 @@ import com.example.foodiesapi.io.UserRequest;
 import com.example.foodiesapi.io.UserResponse;
 import com.example.foodiesapi.repository.UserRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,6 +15,8 @@ public class UserServiceImpl implements UserService{
 
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
 
     @Override
     public UserResponse registerUser(UserRequest request) {
@@ -23,12 +26,13 @@ public class UserServiceImpl implements UserService{
 
     }
 
+    //here we will encode the password
     private UserEntity convertToEntity(UserRequest request){
 
         //copy all the values from user request to entity
         return  UserEntity.builder()
                 .email(request.getEmail())
-                .password(request.getPassword())
+                .password(passwordEncoder.encode(request.getPassword()))
                 .name(request.getName())
                 .build();
 
